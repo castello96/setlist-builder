@@ -1316,7 +1316,7 @@ const BOOK_MIN=0.6;
 function fitBookPages(root){ $$('.lpage', root).forEach(pg=>fitBookPage(pg)); }
 function fitBookPage(pg, fixed){
   const body=$('.lpbody',pg), txt=$('.lptext',pg); if(!body||!txt) return;
-  const over = () => txt.scrollHeight > body.clientHeight + 1 || txt.scrollWidth > body.clientWidth + 1;
+  const over = () => body.scrollHeight > body.clientHeight + 1 || txt.scrollWidth > body.clientWidth + 1;   // body, so the cover's header counts too
   const size = f => txt.style.fontSize=f.toFixed(2)+'em';
   if(fixed==null){
     size(1); txt.classList.remove('cols');
